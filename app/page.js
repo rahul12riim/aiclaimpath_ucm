@@ -73,8 +73,8 @@ export default function Home() {
       {/* MODAL */}
       {activeTool && (
         <div onClick={e => { if (e.target === e.currentTarget) close(); }}
-          style={{ position:'fixed', inset:0, background:'rgba(0,0,0,.55)', zIndex:1000, display:'flex', alignItems:'flex-start', justifyContent:'center', padding:'20px 16px', overflowY:'auto', backdropFilter:'blur(4px)' }}>
-          <div style={{ background:'#fff', borderRadius:'20px', maxWidth:'680px', width:'100%', marginTop:'20px', marginBottom:'20px', overflow:'hidden', boxShadow:'0 40px 120px rgba(0,0,0,.25)', animation:'fadeUp .2s ease' }}>
+          style={{ position:'fixed', inset:0, background:'rgba(0,0,0,.55)', zIndex:1000, display:'flex', alignItems:'flex-start', justifyContent:'center', padding:'20px 16px', overflowY:'auto', backdropFilter:'blur(2px)' }}>
+          <div style={{ background:'#fff', borderRadius:'20px', maxWidth:'680px', width:'100%', marginTop:'20px', marginBottom:'20px', overflow:'hidden', boxShadow:'0 40px 120px rgba(0,0,0,.25)', animation:'fadeUp .28s ease' }}>
 
             <div style={{ background:activeTool.lightBg, padding:'26px 30px 22px', borderBottom:'1px solid rgba(0,0,0,.07)' }}>
               <div style={{ display:'flex', justifyContent:'space-between', gap:'12px' }}>
@@ -84,7 +84,7 @@ export default function Home() {
                   <h2 style={{ fontSize:'21px', fontWeight:'700', color:'#0a0a0a', margin:'0 0 7px' }}>{activeTool.title}</h2>
                   <p style={{ fontSize:'13px', color:'#555', lineHeight:'1.6' }}>{activeTool.desc}</p>
                 </div>
-                <button onClick={close} aria-label="Close" style={{ background:'rgba(0,0,0,.08)', border:'none', borderRadius:'50%', width:'34px', height:'34px', cursor:'pointer', fontSize:'20px', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', color:'#444' }}>×</button>
+                <button onClick={close} aria-label="Close" style={{ background:'rgba(0,0,0,.08)', border:'none', borderRadius:'50%', width:'34px', height:'34px', cursor:'pointer', fontSize:'20px', color:'#666', flexShrink:0, transition:'all .2s' }}>×</button>
               </div>
             </div>
 
@@ -94,15 +94,15 @@ export default function Home() {
                   <label style={{ display:'block', fontSize:'13px', fontWeight:'600', color:'#222', marginBottom:'6px' }}>{f.label}</label>
                   <textarea placeholder={f.placeholder} value={inputs[f.key]||''} onChange={e=>setInputs(p=>({...p,[f.key]:e.target.value}))}
                     rows={f.key==='resume'||f.key==='job_posting'?6:3}
-                    style={{ width:'100%', padding:'11px 13px', border:`1.5px solid #E0E0DA`, borderRadius:'10px', fontSize:'13px', resize:'vertical', lineHeight:'1.6', fontFamily:'inherit', background:'#FAFAF8', transition:'border-color .2s' }}
+                    style={{ width:'100%', padding:'11px 13px', border:`1.5px solid #E0E0DA`, borderRadius:'10px', fontSize:'13px', resize:'vertical', lineHeight:'1.6', fontFamily:'inherit', background:'#fff' }}
                     onFocus={e=>e.target.style.borderColor=activeTool.color}
                     onBlur={e=>e.target.style.borderColor='#E0E0DA'} />
                 </div>
               ))}
               {error && <div style={{ background:'#FEF2F2', border:'1px solid #FECACA', borderRadius:'10px', padding:'10px 14px', fontSize:'13px', color:'#B91C1C', marginBottom:'14px' }}>⚠️ {error}</div>}
               <button onClick={run} disabled={loading}
-                style={{ width:'100%', padding:'14px', background:loading?'#999':activeTool.color, color:'#fff', border:'none', borderRadius:'12px', fontWeight:'700', fontSize:'15px', cursor:loading?'not-allowed':'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', fontFamily:'inherit' }}>
-                {loading ? <><span style={{ width:'17px', height:'17px', border:'2px solid rgba(255,255,255,.3)', borderTopColor:'#fff', borderRadius:'50%', animation:'spin 1s linear infinite', display:'inline-block' }}></span>Analyzing...</> : '✨ Generate with AI'}
+                style={{ width:'100%', padding:'14px', background:loading?'#999':activeTool.color, color:'#fff', border:'none', borderRadius:'12px', fontWeight:'700', fontSize:'15px', cursor:loading?'not-allowed':'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:'9px', transition:'all .2s' }}>
+                {loading ? <><span style={{ width:'17px', height:'17px', border:'2px solid rgba(255,255,255,.3)', borderTopColor:'#fff', borderRadius:'50%', animation:'spin 1s linear infinite', display:'inline-block' }}></span> Processing...</> : <>✨ Generate with AI</>}
               </button>
             </div>
 
@@ -113,7 +113,7 @@ export default function Home() {
                     <span style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#22C55E', animation:'pulse 2s infinite', display:'inline-block' }}></span>
                     <span style={{ fontSize:'12px', fontWeight:'600', color:'#555' }}>AI Result</span>
                   </div>
-                  <button onClick={copy} style={{ background:copied?activeTool.lightBg:'#F3F3EF', border:'none', borderRadius:'8px', padding:'5px 13px', fontSize:'12px', cursor:'pointer', color:copied?activeTool.color:'#555', fontWeight:'600', fontFamily:'inherit' }}>
+                  <button onClick={copy} style={{ background:copied?activeTool.lightBg:'#F3F3EF', border:'none', borderRadius:'8px', padding:'5px 13px', fontSize:'12px', cursor:'pointer', color:copied?activeTool.color:'#666', fontWeight:'600' }}>
                     {copied?'✓ Copied!':'📋 Copy'}
                   </button>
                 </div>
@@ -128,15 +128,17 @@ export default function Home() {
       <nav style={{ background:'#fff', borderBottom:'1px solid #EBEBE5', position:'sticky', top:0, zIndex:100 }}>
         <div style={{ maxWidth:'1120px', margin:'0 auto', padding:'0 24px', height:'60px', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
           <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
-            <div style={{ width:'34px', height:'34px', background:'linear-gradient(135deg,#0D7A5F,#1558A8)', borderRadius:'9px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'17px' }}>🛡️</div>
+            <div style={{ width:'34px', height:'34px', background:'linear-gradient(135deg,#0D7A5F,#1558A8)', borderRadius:'9px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'18px' }}>🛡️</div>
             <div>
               <div style={{ fontSize:'15px', fontWeight:'700', color:'#0a0a0a', lineHeight:1.1, fontFamily:"'DM Serif Display',serif" }}>AIClaimPath</div>
               <div style={{ fontSize:'10px', color:'#999', letterSpacing:'.07em' }}>OPEN SOURCE TOOLKIT</div>
             </div>
           </div>
-          <div style={{ display:'flex', gap:'8px' }}>
+          <div style={{ display:'flex', gap:'8px', alignItems:'center' }}>
             <a href="https://github.com/rahul12riim/aiclaimpath_ucm" target="_blank" rel="noreferrer"
               style={{ fontSize:'12px', color:'#555', textDecoration:'none', padding:'7px 13px', border:'1px solid #DEDED8', borderRadius:'8px', fontWeight:'600' }}>⭐ GitHub</a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfA2EiSIHIYK9nQ-8WwQdVqCMq7x9I1eT3cOS5Jy_j8tHhGAQ/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer"
+              style={{ fontSize:'12px', color:'#555', textDecoration:'none', padding:'7px 13px', border:'1px solid #DEDED8', borderRadius:'8px', fontWeight:'600', background:'#F6F8FA' }}>📝 Feedback</a>
             <a href="#tools" style={{ fontSize:'12px', background:'#0D7A5F', color:'#fff', textDecoration:'none', borderRadius:'8px', padding:'7px 16px', fontWeight:'700' }}>Try Free →</a>
           </div>
         </div>
@@ -145,22 +147,24 @@ export default function Home() {
       {/* HERO */}
       <section style={{ background:'#0C1A2E', color:'#fff', padding:'70px 24px 56px', textAlign:'center', position:'relative', overflow:'hidden' }}>
         <div style={{ position:'absolute', inset:0, opacity:.04, backgroundImage:'linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)', backgroundSize:'40px 40px' }}></div>
-        <div style={{ position:'absolute', top:'-60px', left:'50%', transform:'translateX(-50%)', width:'500px', height:'260px', background:'radial-gradient(ellipse,rgba(13,122,95,.3) 0%,transparent 70%)', pointerEvents:'none' }}></div>
+        <div style={{ position:'absolute', top:'-60px', left:'50%', transform:'translateX(-50%)', width:'500px', height:'260px', background:'radial-gradient(ellipse,rgba(13,122,95,.3) 0%,transparent 70%)', filter:'blur(30px)' }}></div>
         <div style={{ maxWidth:'680px', margin:'0 auto', position:'relative' }}>
-          <div style={{ display:'inline-flex', alignItems:'center', gap:'7px', background:'rgba(255,255,255,.08)', border:'1px solid rgba(255,255,255,.12)', borderRadius:'24px', padding:'5px 14px 5px 10px', marginBottom:'22px', fontSize:'12px', color:'#9FE1CB' }}>
+          <div style={{ display:'inline-flex', alignItems:'center', gap:'7px', background:'rgba(255,255,255,.08)', border:'1px solid rgba(255,255,255,.12)', borderRadius:'24px', padding:'5px 14px', marginBottom:'16px', fontSize:'11px', color:'rgba(255,255,255,.8)', fontWeight:'500' }}>
             <span style={{ width:'7px', height:'7px', background:'#4ADE80', borderRadius:'50%', animation:'pulse 2s infinite', display:'inline-block', flexShrink:0 }}></span>
             Free · Open Source · 9 AI Tools · All 50 States
           </div>
           <h1 className="h1big" style={{ fontFamily:"'DM Serif Display',serif", fontSize:'clamp(28px,5vw,50px)', fontWeight:'400', lineHeight:1.15, marginBottom:'14px' }}>
             Your complete <em style={{ fontStyle:'italic', color:'#5DCAA5' }}>unemployment</em><br/>recovery toolkit
           </h1>
-          <p style={{ fontSize:'16px', color:'rgba(255,255,255,.6)', lineHeight:1.75, marginBottom:'32px', maxWidth:'500px', margin:'0 auto 32px' }}>
+          <p style={{ fontSize:'16px', color:'rgba(255,255,255,.6)', lineHeight:'1.75', marginBottom:'32px', maxWidth:'500px', margin:'0 auto 32px' }}>
             File claims · Land your next job · Reskill for free. AI-powered, no sign-up required.
           </p>
           <div style={{ display:'flex', gap:'10px', justifyContent:'center', flexWrap:'wrap' }}>
             {PILLARS.map(p => (
               <button key={p.id} onClick={() => { setFilter(p.id); document.getElementById('tools').scrollIntoView({ behavior:'smooth' }); }}
-                style={{ padding:'10px 20px', background:'rgba(255,255,255,.07)', border:'1px solid rgba(255,255,255,.18)', borderRadius:'30px', color:'rgba(255,255,255,.85)', fontSize:'13px', fontWeight:'600', cursor:'pointer', fontFamily:'inherit' }}>
+                style={{ padding:'10px 20px', background:'rgba(255,255,255,.07)', border:'1px solid rgba(255,255,255,.18)', borderRadius:'30px', color:'rgba(255,255,255,.85)', fontSize:'13px', fontWeight:'600', cursor:'pointer', transition:'all .2s', backdropFilter:'blur(2px)' }}
+                onMouseEnter={e=>{e.target.style.background='rgba(255,255,255,.14)';e.target.style.transform='translateY(-2px)';}}
+                onMouseLeave={e=>{e.target.style.background='rgba(255,255,255,.07)';e.target.style.transform='translateY(0)';}}>
                 {p.emoji} {p.title} →
               </button>
             ))}
@@ -182,7 +186,7 @@ export default function Home() {
         <div className="grid3" style={{ maxWidth:'1120px', margin:'0 auto', display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'10px' }}>
           {PILLARS.map(p => (
             <button key={p.id} onClick={() => setFilter(filter===p.id?0:p.id)}
-              style={{ display:'flex', alignItems:'center', gap:'12px', padding:'14px 18px', borderRadius:'12px', border:`2px solid ${filter===p.id?p.color:'#E5E5DF'}`, background:filter===p.id?p.lightBg:'#fff', cursor:'pointer', textAlign:'left', fontFamily:'inherit', transition:'all .15s' }}>
+              style={{ display:'flex', alignItems:'center', gap:'12px', padding:'14px 18px', borderRadius:'12px', border:`2px solid ${filter===p.id?p.color:'#E5E5DF'}`, background:filter===p.id?p.lightBg:'#fff', cursor:'pointer', transition:'all .2s', textAlign:'left' }}>
               <div style={{ width:'40px', height:'40px', background:p.lightBg, borderRadius:'10px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'20px', flexShrink:0 }}>{p.emoji}</div>
               <div>
                 <div style={{ fontSize:'10px', fontWeight:'700', letterSpacing:'.09em', color:p.color }}>{p.label}</div>
@@ -199,13 +203,13 @@ export default function Home() {
         {filter !== 0 && (
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'20px' }}>
             <h2 style={{ fontSize:'19px', fontWeight:'700', color:'#111' }}>{PILLARS.find(p=>p.id===filter)?.title} Tools</h2>
-            <button onClick={()=>setFilter(0)} style={{ fontSize:'12px', color:'#555', background:'#EEEEE8', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer', fontFamily:'inherit', fontWeight:'500' }}>← All Tools</button>
+            <button onClick={()=>setFilter(0)} style={{ fontSize:'12px', color:'#555', background:'#EEEEE8', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer', fontFamily:'inherit' }}>Show all</button>
           </div>
         )}
         <div className="grid3" style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(300px,1fr))', gap:'14px' }}>
           {filtered.map((tool, i) => (
             <div key={tool.id} className="tc" onClick={() => open(tool)}
-              style={{ background:'#fff', borderRadius:'16px', border:'1px solid #E5E5DF', padding:'22px', cursor:'pointer', position:'relative', overflow:'hidden', animation:`fadeUp .25s ease ${i*.04}s both` }}>
+              style={{ background:'#fff', borderRadius:'16px', border:'1px solid #E5E5DF', padding:'22px', cursor:'pointer', position:'relative', overflow:'hidden', animation:`fadeUp .25s ease ${i*0.03}s both` }}>
               <div style={{ position:'absolute', top:0, left:0, right:0, height:'3px', background:tool.color, opacity:.8 }}></div>
               <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'14px' }}>
                 <div style={{ width:'44px', height:'44px', background:tool.lightBg, borderRadius:'11px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'21px' }}>{tool.emoji}</div>
