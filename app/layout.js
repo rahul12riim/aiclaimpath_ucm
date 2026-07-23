@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/next';
+
 export const metadata = {
   title: 'AIClaimPath — Free AI Unemployment Toolkit | All 50 States',
   description: 'Free AI-powered toolkit: file unemployment claims, find jobs, reskill. 9 tools. All 50 states. No sign-up.',
@@ -18,6 +20,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body style={{ margin: 0, padding: 0, background: '#F7F6F3' }}>
         {children}
+        <Analytics />
       </body>
     </html>
   );
