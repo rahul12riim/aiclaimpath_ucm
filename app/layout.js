@@ -18,6 +18,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body style={{ margin: 0, padding: 0, background: '#F7F6F3' }}>
         {children}
+        <script defer src="/_vercel/insights/script.js"></script>
       </body>
     </html>
   );
